@@ -6,6 +6,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="System">
 <title>THE SYSTEM</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#040814;--panel:#0a1630e6;--line:#2fa8ff;--glow:#2fa8ff88;--dim:#6f8fb3;--gold:#ffd25a;--red:#ff4d6a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -304,4 +306,5 @@ $('go').onclick=function(){var n=$('un').value.trim(),p=$('pw').value;if(!n){$('
  if(U[n]){if(U[n].h!==hash(p)){$('err').textContent='Wrong PIN.';return}}else{U[n]={h:hash(p),S:{log:{}}};wr(UK,U)}
  $('err').textContent='';$('pw').value='';start(n,1)};
 var c0=rd(CK,null);if(c0&&U[c0])start(c0,0);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 </script></body></html>
